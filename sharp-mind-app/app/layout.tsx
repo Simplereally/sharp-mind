@@ -11,7 +11,7 @@ const inter = Inter({
 
 const poppins = Poppins({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-poppins',
 });
 
@@ -28,10 +28,20 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased bg-mind-50 min-h-screen flex flex-col`}>
+      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased min-h-screen flex flex-col`}>
+        {/* Skip to main content link for keyboard users */}
+        <a 
+          href="#main-content" 
+          className="skip-link"
+        >
+          Skip to main content
+        </a>
+        
         <Header />
-        <main className="container mx-auto px-4 py-8 flex-1">
-          {children}
+        <main id="main-content" className="flex-1" tabIndex={-1}>
+          <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+            {children}
+          </div>
         </main>
         <Footer />
       </body>

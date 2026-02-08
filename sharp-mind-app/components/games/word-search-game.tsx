@@ -3,7 +3,6 @@
 import { useState, useCallback, useMemo, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { GameWrapper } from './game-wrapper';
-import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { useGameStore } from '@/stores/game-store';
 import { CheckCircle, Lightbulb } from 'lucide-react';
@@ -197,7 +196,7 @@ export function WordSearchGame({
 
   if (isFinished) {
     return (
-      <div className="bg-white rounded-2xl shadow-lg border border-mind-200 p-8 text-center">
+      <div className="bg-white rounded-2xl shadow-warm-lg border border-amber-200/60 p-8 text-center animate-scale-in">
         <div className="mb-6">
           {percentage >= 90 ? (
             <div className="text-6xl mb-4">🏆</div>
@@ -206,14 +205,14 @@ export function WordSearchGame({
           ) : (
             <div className="text-6xl mb-4">💪</div>
           )}
-          <h2 className="font-display text-3xl font-bold text-mind-900 mb-2">
+          <h2 className="font-display text-3xl font-bold text-gradient-amber mb-2">
             {percentage}%
           </h2>
-          <p className="text-xl text-mind-600">
+          <p className="text-xl text-warm-600">
             {foundWords.length} of {content.words.length} words found
           </p>
         </div>
-        <p className="text-lg text-mind-700">{resultMessage}</p>
+        <p className="text-lg text-warm-700">{resultMessage}</p>
       </div>
     );
   }
@@ -232,7 +231,7 @@ export function WordSearchGame({
         {/* Theme badge */}
         <div className="flex justify-between items-center">
           <Badge variant="default">{content.theme}</Badge>
-          <span className="text-sm text-mind-500">
+          <span className="text-sm text-warm-500">
             {foundWords.length}/{content.words.length} words
           </span>
         </div>
@@ -259,10 +258,10 @@ export function WordSearchGame({
                 className={cn(
                   'aspect-square flex items-center justify-center text-lg md:text-xl font-bold rounded transition-colors',
                   isCellFound(rowIndex, colIndex)
-                    ? 'bg-correct text-white'
+                    ? 'bg-emerald-500 text-white'
                     : isCellSelected(rowIndex, colIndex)
-                      ? 'bg-mind-500 text-white'
-                      : 'bg-mind-100 text-mind-900 hover:bg-mind-200',
+                      ? 'bg-amber-500 text-white'
+                      : 'bg-amber-100 text-warm-900 hover:bg-amber-200',
                   'min-h-[32px] md:min-h-[40px]'
                 )}
               >
@@ -297,13 +296,13 @@ export function WordSearchGame({
             <button
               type="button"
               onClick={() => setShowHints(true)}
-              className="flex items-center gap-2 text-mind-500 hover:text-mind-700 transition-colors"
+              className="flex items-center gap-2 text-warm-500 hover:text-amber-600 transition-colors"
             >
               <Lightbulb className="h-5 w-5" />
               <span>Show hints</span>
             </button>
           ) : (
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
+            <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 animate-fade-in-up">
               <h4 className="font-semibold text-amber-800 mb-2 flex items-center gap-2">
                 <Lightbulb className="h-5 w-5" />
                 Hints

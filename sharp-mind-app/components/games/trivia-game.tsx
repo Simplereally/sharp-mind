@@ -85,15 +85,15 @@ export function TriviaGame({
 
   const getOptionClass = (index: number) => {
     if (selectedAnswer === null) {
-      return 'bg-white border-2 border-mind-200 hover:border-mind-400 hover:bg-mind-50';
+      return 'bg-white border-2 border-amber-200 hover:border-amber-400 hover:bg-amber-50';
     }
     if (index === currentQuestion.correctIndex) {
-      return 'game-option--correct border-2 border-correct';
+      return 'game-option--correct border-2 border-emerald-500';
     }
     if (index === selectedAnswer) {
-      return 'game-option--incorrect border-2 border-incorrect';
+      return 'game-option--incorrect border-2 border-rose-500';
     }
-    return 'bg-gray-100 border-2 border-gray-200 opacity-50';
+    return 'bg-warm-100 border-2 border-warm-200 opacity-50';
   };
 
   const percentage = Math.round((score / maxScore) * 100);
@@ -106,7 +106,7 @@ export function TriviaGame({
 
   if (isFinished) {
     return (
-      <div className="bg-white rounded-2xl shadow-lg border border-mind-200 p-8 text-center">
+      <div className="bg-white rounded-2xl shadow-warm-lg border border-amber-200/60 p-8 text-center animate-scale-in">
         <div className="mb-6">
           {percentage >= 90 ? (
             <div className="text-6xl mb-4">🏆</div>
@@ -115,15 +115,15 @@ export function TriviaGame({
           ) : (
             <div className="text-6xl mb-4">💪</div>
           )}
-          <h2 className="font-display text-3xl font-bold text-mind-900 mb-2">
+          <h2 className="font-display text-3xl font-bold text-gradient-amber mb-2">
             {percentage}%
           </h2>
-          <p className="text-xl text-mind-600">
+          <p className="text-xl text-warm-600">
             {score} out of {maxScore} points
           </p>
         </div>
-        <p className="text-lg text-mind-700 mb-6">{resultMessage}</p>
-        <div className="text-sm text-mind-500">
+        <p className="text-lg text-warm-700 mb-6">{resultMessage}</p>
+        <div className="text-sm text-warm-500">
           {answers.filter(Boolean).length} of {content.questions.length} correct
         </div>
       </div>
@@ -142,7 +142,7 @@ export function TriviaGame({
     >
       <div className="space-y-6">
         {/* Progress indicator */}
-        <div className="flex justify-between text-sm text-mind-500">
+        <div className="flex justify-between text-sm text-warm-500">
           <span>
             Question {currentIndex + 1} of {content.questions.length}
           </span>
@@ -150,7 +150,7 @@ export function TriviaGame({
         </div>
 
         {/* Question */}
-        <h3 className="text-2xl font-semibold text-mind-900">
+        <h3 className="text-2xl font-semibold text-warm-900">
           {currentQuestion.question}
         </h3>
 
@@ -167,15 +167,15 @@ export function TriviaGame({
                 getOptionClass(index)
               )}
             >
-              <span className="font-semibold mr-3 text-mind-500">
+              <span className="font-semibold mr-3 text-amber-600">
                 {String.fromCharCode(65 + index)}.
               </span>
               <span className="flex-1">{option}</span>
               {selectedAnswer !== null && index === currentQuestion.correctIndex && (
-                <CheckCircle className="h-6 w-6 text-correct ml-2" />
+                <CheckCircle className="h-6 w-6 text-emerald-500 ml-2" />
               )}
               {selectedAnswer === index && index !== currentQuestion.correctIndex && (
-                <XCircle className="h-6 w-6 text-incorrect ml-2" />
+                <XCircle className="h-6 w-6 text-rose-500 ml-2" />
               )}
             </button>
           ))}
@@ -185,24 +185,24 @@ export function TriviaGame({
         {showExplanation && (
           <div
             className={cn(
-              'p-4 rounded-xl',
-              isCorrect ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'
+              'p-4 rounded-xl animate-fade-in-up',
+              isCorrect ? 'bg-emerald-50 border border-emerald-200' : 'bg-rose-50 border border-rose-200'
             )}
           >
             <p className="font-semibold mb-1 flex items-center gap-2">
               {isCorrect ? (
                 <>
-                  <CheckCircle className="h-5 w-5 text-correct" />
-                  <span className="text-correct">Correct!</span>
+                  <CheckCircle className="h-5 w-5 text-emerald-600" />
+                  <span className="text-emerald-700">Correct!</span>
                 </>
               ) : (
                 <>
-                  <XCircle className="h-5 w-5 text-incorrect" />
-                  <span className="text-incorrect">Not quite!</span>
+                  <XCircle className="h-5 w-5 text-rose-600" />
+                  <span className="text-rose-700">Not quite!</span>
                 </>
               )}
             </p>
-            <p className="text-gray-700">{currentQuestion.explanation}</p>
+            <p className="text-warm-700">{currentQuestion.explanation}</p>
             <Button onClick={handleNext} className="mt-4" size="lg">
               {isLastQuestion ? 'See Results' : 'Next Question'}
               <ArrowRight className="h-5 w-5" />

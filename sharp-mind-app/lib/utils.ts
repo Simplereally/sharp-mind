@@ -109,3 +109,105 @@ export function getGameTypeIcon(type: string): string {
   };
   return map[type] || '🎮';
 }
+
+// Decade color mappings for badges
+export const DECADE_COLORS = {
+  FIFTIES: { 
+    bg: 'bg-pink-100', 
+    text: 'text-pink-700', 
+    border: 'border-pink-200',
+    variant: 'fifties' as const
+  },
+  SIXTIES: { 
+    bg: 'bg-violet-100', 
+    text: 'text-violet-700', 
+    border: 'border-violet-200',
+    variant: 'sixties' as const
+  },
+  SEVENTIES: { 
+    bg: 'bg-orange-100', 
+    text: 'text-orange-700', 
+    border: 'border-orange-200',
+    variant: 'seventies' as const
+  },
+  EIGHTIES: { 
+    bg: 'bg-cyan-100', 
+    text: 'text-cyan-700', 
+    border: 'border-cyan-200',
+    variant: 'eighties' as const
+  },
+  NINETIES: { 
+    bg: 'bg-lime-100', 
+    text: 'text-lime-700', 
+    border: 'border-lime-200',
+    variant: 'nineties' as const
+  },
+  MIXED: { 
+    bg: 'bg-amber-100', 
+    text: 'text-amber-700', 
+    border: 'border-amber-200',
+    variant: 'mixed' as const
+  },
+} as const;
+
+export function getDecadeColors(decade: string) {
+  return DECADE_COLORS[decade as keyof typeof DECADE_COLORS] || DECADE_COLORS.MIXED;
+}
+
+// Game type icon backgrounds
+export const GAME_TYPE_STYLES = {
+  TRIVIA: {
+    iconClass: 'game-icon-trivia',
+    icon: '❓',
+  },
+  WORD_SCRAMBLE: {
+    iconClass: 'game-icon-word',
+    icon: '🔤',
+  },
+  MEMORY_MATCH: {
+    iconClass: 'game-icon-memory',
+    icon: '🎴',
+  },
+  SEQUENCE: {
+    iconClass: 'game-icon-sequence',
+    icon: '📅',
+  },
+  WORD_SEARCH: {
+    iconClass: 'game-icon-search',
+    icon: '🔍',
+  },
+  FILL_BLANK: {
+    iconClass: 'game-icon-fill',
+    icon: '✏️',
+  },
+  SPOT_DIFFERENCE: {
+    iconClass: 'game-icon-trivia',
+    icon: '👀',
+  },
+} as const;
+
+export function getGameTypeStyles(type: string) {
+  return GAME_TYPE_STYLES[type as keyof typeof GAME_TYPE_STYLES] || {
+    iconClass: 'game-icon-trivia',
+    icon: '🎮',
+  };
+}
+
+// Difficulty helpers
+export function getDifficultyLevel(difficulty: string): number {
+  const map: Record<string, number> = {
+    EASY: 1,
+    MEDIUM: 2,
+    HARD: 3,
+  };
+  return map[difficulty] || 2;
+}
+
+export function getDifficultyVariant(difficulty: string): 'easy' | 'medium' | 'hard' {
+  const map: Record<string, 'easy' | 'medium' | 'hard'> = {
+    EASY: 'easy',
+    MEDIUM: 'medium',
+    HARD: 'hard',
+  };
+  return map[difficulty] || 'medium';
+}

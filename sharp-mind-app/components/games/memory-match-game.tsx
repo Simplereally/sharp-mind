@@ -1,12 +1,10 @@
 'use client';
 
-import { useState, useCallback, useMemo, useEffect } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { cn } from '@/lib/utils';
 import { GameWrapper } from './game-wrapper';
-import { Button } from '@/components/ui/button';
 import { useGameStore } from '@/stores/game-store';
 import { shuffleArray } from '@/lib/utils';
-import { RotateCcw } from 'lucide-react';
 
 interface MemoryPair {
   id: string;
@@ -138,7 +136,7 @@ export function MemoryMatchGame({
 
   if (isFinished) {
     return (
-      <div className="bg-white rounded-2xl shadow-lg border border-mind-200 p-8 text-center">
+      <div className="bg-white rounded-2xl shadow-warm-lg border border-amber-200/60 p-8 text-center animate-scale-in">
         <div className="mb-6">
           {percentage >= 90 ? (
             <div className="text-6xl mb-4">🏆</div>
@@ -147,20 +145,20 @@ export function MemoryMatchGame({
           ) : (
             <div className="text-6xl mb-4">💪</div>
           )}
-          <h2 className="font-display text-3xl font-bold text-mind-900 mb-2">
+          <h2 className="font-display text-3xl font-bold text-gradient-amber mb-2">
             {percentage}%
           </h2>
-          <p className="text-xl text-mind-600">
+          <p className="text-xl text-warm-600">
             {matchedPairs.length} of {content.pairs.length} pairs matched
           </p>
         </div>
-        <p className="text-lg text-mind-700 mb-4">{resultMessage}</p>
-        <p className="text-sm text-mind-500">Completed in {moves} moves</p>
+        <p className="text-lg text-warm-700 mb-4">{resultMessage}</p>
+        <p className="text-sm text-warm-500">Completed in {moves} moves</p>
       </div>
     );
   }
 
-  const { rows, cols } = content.gridSize;
+  const { cols } = content.gridSize;
 
   return (
     <GameWrapper
@@ -174,7 +172,7 @@ export function MemoryMatchGame({
     >
       <div className="space-y-4">
         {/* Stats */}
-        <div className="flex justify-between text-sm text-mind-500">
+        <div className="flex justify-between text-sm text-warm-500">
           <span>
             Pairs: {matchedPairs.length}/{content.pairs.length}
           </span>
@@ -199,11 +197,11 @@ export function MemoryMatchGame({
                 onClick={() => handleCardClick(index)}
                 disabled={isMatched}
                 className={cn(
-                  'aspect-square rounded-xl transition-all duration-300 text-sm md:text-base font-medium p-2',
+                  'aspect-square rounded-xl transition-all duration-300 text-sm md:text-base font-medium p-2 shadow-warm-sm',
                   isFlipped || isMatched
-                    ? 'bg-mind-500 text-white'
-                    : 'bg-mind-200 hover:bg-mind-300',
-                  isMatched && 'opacity-50 bg-correct',
+                    ? 'bg-amber-500 text-white'
+                    : 'bg-amber-100 hover:bg-amber-200 border border-amber-200',
+                  isMatched && 'opacity-50 bg-emerald-500',
                   'min-h-[60px]'
                 )}
                 style={{

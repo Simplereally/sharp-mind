@@ -79,7 +79,7 @@ export function GameRenderer({ game }: GameRendererProps) {
     default:
       return (
         <div className="text-center py-12">
-          <p className="text-mind-600">This game type is not yet supported.</p>
+          <p className="text-warm-600">This game type is not yet supported.</p>
         </div>
       );
   }

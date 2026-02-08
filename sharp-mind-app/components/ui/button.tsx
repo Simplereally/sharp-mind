@@ -4,21 +4,23 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-lg font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mind-500 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-lg font-semibold transition-all duration-200 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0 btn-press',
   {
     variants: {
       variant: {
-        default: 'bg-mind-600 text-white hover:bg-mind-700 active:bg-mind-800',
-        secondary: 'bg-mind-100 text-mind-900 hover:bg-mind-200 active:bg-mind-300',
-        outline: 'border-2 border-mind-300 bg-white text-mind-700 hover:bg-mind-50 active:bg-mind-100',
-        ghost: 'text-mind-600 hover:bg-mind-100 active:bg-mind-200',
-        destructive: 'bg-red-500 text-white hover:bg-red-600 active:bg-red-700',
-        success: 'bg-correct text-white hover:opacity-90',
+        default: 'bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-warm hover:from-amber-600 hover:to-amber-700 hover:shadow-warm-md active:scale-[0.98]',
+        secondary: 'bg-amber-100 text-amber-800 hover:bg-amber-200 active:bg-amber-300',
+        outline: 'border-2 border-amber-300 bg-white text-amber-700 hover:bg-amber-50 hover:border-amber-400 active:bg-amber-100',
+        ghost: 'text-warm-600 hover:bg-amber-50 hover:text-amber-700 active:bg-amber-100',
+        destructive: 'bg-gradient-to-r from-rose-500 to-rose-600 text-white shadow-warm hover:from-rose-600 hover:to-rose-700 active:scale-[0.98]',
+        success: 'bg-gradient-to-r from-emerald-500 to-emerald-600 text-white shadow-warm hover:from-emerald-600 hover:to-emerald-700 active:scale-[0.98]',
+        teal: 'bg-gradient-to-r from-teal-500 to-teal-600 text-white shadow-warm hover:from-teal-600 hover:to-teal-700 active:scale-[0.98]',
       },
       size: {
         default: 'h-12 px-6 py-3',
-        sm: 'h-10 px-4 py-2 text-base',
+        sm: 'h-10 px-4 py-2 text-base rounded-lg',
         lg: 'h-14 px-8 py-4 text-xl',
+        xl: 'h-16 px-10 py-5 text-xl',
         icon: 'h-12 w-12',
       },
     },

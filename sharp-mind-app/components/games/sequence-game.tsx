@@ -121,7 +121,7 @@ export function SequenceGame({
 
   if (isFinished) {
     return (
-      <div className="bg-white rounded-2xl shadow-lg border border-mind-200 p-8 text-center">
+      <div className="bg-white rounded-2xl shadow-warm-lg border border-amber-200/60 p-8 text-center animate-scale-in">
         <div className="mb-6">
           {percentage >= 90 ? (
             <div className="text-6xl mb-4">🏆</div>
@@ -130,25 +130,25 @@ export function SequenceGame({
           ) : (
             <div className="text-6xl mb-4">💪</div>
           )}
-          <h2 className="font-display text-3xl font-bold text-mind-900 mb-2">
+          <h2 className="font-display text-3xl font-bold text-gradient-amber mb-2">
             {percentage}%
           </h2>
-          <p className="text-xl text-mind-600">
+          <p className="text-xl text-warm-600">
             {correctCount} of {content.items.length} in correct order
           </p>
         </div>
-        <p className="text-lg text-mind-700 mb-6">{resultMessage}</p>
+        <p className="text-lg text-warm-700 mb-6">{resultMessage}</p>
 
         {/* Show correct order */}
         <div className="text-left mt-6 space-y-2">
-          <h4 className="font-semibold text-mind-700 mb-3">Correct Timeline:</h4>
-          {correctOrder.map((item, index) => (
+          <h4 className="font-semibold text-warm-700 mb-3">Correct Timeline:</h4>
+          {correctOrder.map((item) => (
             <div
               key={item.id}
-              className="flex items-center gap-3 bg-mind-50 rounded-lg p-3"
+              className="flex items-center gap-3 bg-amber-50 rounded-lg p-3 border border-amber-200/50"
             >
-              <span className="font-bold text-mind-600">{item.year}</span>
-              <span className="text-mind-900">{item.text}</span>
+              <span className="font-bold text-amber-700">{item.year}</span>
+              <span className="text-warm-900">{item.text}</span>
             </div>
           ))}
         </div>
@@ -168,7 +168,7 @@ export function SequenceGame({
     >
       <div className="space-y-6">
         {/* Instruction */}
-        <p className="text-lg text-mind-700 text-center">{content.instruction}</p>
+        <p className="text-lg text-warm-700 text-center">{content.instruction}</p>
 
         {/* Sortable list */}
         <div className="space-y-2">
@@ -189,30 +189,30 @@ export function SequenceGame({
                 className={cn(
                   'flex items-center gap-3 p-4 rounded-xl border-2 transition-all',
                   !isSubmitted &&
-                    'bg-white border-mind-200 hover:border-mind-400 cursor-grab active:cursor-grabbing',
-                  isCorrectPosition && 'bg-green-50 border-correct',
-                  isWrongPosition && 'bg-red-50 border-incorrect',
+                    'bg-white border-amber-200 hover:border-amber-400 cursor-grab active:cursor-grabbing shadow-warm-sm',
+                  isCorrectPosition && 'bg-emerald-50 border-emerald-400',
+                  isWrongPosition && 'bg-rose-50 border-rose-400',
                   draggedIndex === index && 'opacity-50'
                 )}
               >
                 {!isSubmitted && (
-                  <GripVertical className="h-5 w-5 text-mind-400 flex-shrink-0" />
+                  <GripVertical className="h-5 w-5 text-warm-400 flex-shrink-0" />
                 )}
                 
                 {isSubmitted && (
                   <span className="flex-shrink-0">
                     {isCorrectPosition ? (
-                      <CheckCircle className="h-6 w-6 text-correct" />
+                      <CheckCircle className="h-6 w-6 text-emerald-600" />
                     ) : (
-                      <XCircle className="h-6 w-6 text-incorrect" />
+                      <XCircle className="h-6 w-6 text-rose-600" />
                     )}
                   </span>
                 )}
 
-                <span className="flex-1 text-mind-900 font-medium">{item.text}</span>
+                <span className="flex-1 text-warm-900 font-medium">{item.text}</span>
 
                 {isSubmitted && (
-                  <span className="text-sm font-bold text-mind-600">
+                  <span className="text-sm font-bold text-amber-700">
                     {item.year}
                   </span>
                 )}
@@ -224,7 +224,7 @@ export function SequenceGame({
                       type="button"
                       onClick={() => moveItem(index, 'up')}
                       disabled={index === 0}
-                      className="p-1 text-mind-400 disabled:opacity-30"
+                      className="p-1 text-warm-400 hover:text-amber-600 disabled:opacity-30"
                     >
                       ▲
                     </button>
@@ -232,7 +232,7 @@ export function SequenceGame({
                       type="button"
                       onClick={() => moveItem(index, 'down')}
                       disabled={index === userOrder.length - 1}
-                      className="p-1 text-mind-400 disabled:opacity-30"
+                      className="p-1 text-warm-400 hover:text-amber-600 disabled:opacity-30"
                     >
                       ▼
                     </button>

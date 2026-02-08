@@ -103,7 +103,7 @@ export function FillBlankGame({
 
   if (isFinished) {
     return (
-      <div className="bg-white rounded-2xl shadow-lg border border-mind-200 p-8 text-center">
+      <div className="bg-white rounded-2xl shadow-warm-lg border border-amber-200/60 p-8 text-center animate-scale-in">
         <div className="mb-6">
           {percentage >= 90 ? (
             <div className="text-6xl mb-4">🏆</div>
@@ -112,15 +112,15 @@ export function FillBlankGame({
           ) : (
             <div className="text-6xl mb-4">💪</div>
           )}
-          <h2 className="font-display text-3xl font-bold text-mind-900 mb-2">
+          <h2 className="font-display text-3xl font-bold text-gradient-amber mb-2">
             {percentage}%
           </h2>
-          <p className="text-xl text-mind-600">
+          <p className="text-xl text-warm-600">
             {score} out of {maxScore} points
           </p>
         </div>
-        <p className="text-lg text-mind-700 mb-6">{resultMessage}</p>
-        <div className="text-sm text-mind-500">
+        <p className="text-lg text-warm-700 mb-6">{resultMessage}</p>
+        <div className="text-sm text-warm-500">
           {answers.filter(Boolean).length} of {content.phrases.length} correct
         </div>
       </div>
@@ -139,7 +139,7 @@ export function FillBlankGame({
     >
       <div className="space-y-6">
         {/* Progress indicator */}
-        <div className="flex justify-between text-sm text-mind-500">
+        <div className="flex justify-between text-sm text-warm-500">
           <span>
             Phrase {currentIndex + 1} of {content.phrases.length}
           </span>
@@ -147,10 +147,10 @@ export function FillBlankGame({
         </div>
 
         {/* Phrase with blank */}
-        <div className="text-2xl text-mind-900 leading-relaxed">
+        <div className="text-2xl text-warm-900 leading-relaxed">
           <span>{currentPhrase.before}</span>
           {!isSubmitted ? (
-            <span className="inline-block min-w-32 mx-1 border-b-4 border-dashed border-mind-400">
+            <span className="inline-block min-w-32 mx-1 border-b-4 border-dashed border-amber-400">
               &nbsp;
             </span>
           ) : (
@@ -158,8 +158,8 @@ export function FillBlankGame({
               className={cn(
                 'inline-block px-2 py-1 rounded font-semibold mx-1',
                 isCorrect
-                  ? 'bg-green-100 text-correct'
-                  : 'bg-red-100 text-incorrect line-through'
+                  ? 'bg-emerald-100 text-emerald-700'
+                  : 'bg-rose-100 text-rose-700 line-through'
               )}
             >
               {isCorrect ? userAnswer : currentPhrase.blank}
@@ -192,7 +192,7 @@ export function FillBlankGame({
               <button
                 type="button"
                 onClick={() => setShowHint(true)}
-                className="flex items-center gap-2 text-mind-500 hover:text-mind-700 transition-colors"
+                className="flex items-center gap-2 text-warm-500 hover:text-amber-600 transition-colors"
               >
                 <Lightbulb className="h-5 w-5" />
                 <span>Need a hint?</span>
@@ -200,7 +200,7 @@ export function FillBlankGame({
             )}
 
             {showHint && (
-              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4">
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 animate-fade-in-up">
                 <p className="text-amber-800 flex items-center gap-2">
                   <Lightbulb className="h-5 w-5" />
                   <span>{currentPhrase.hint}</span>
@@ -211,26 +211,26 @@ export function FillBlankGame({
         ) : (
           <div
             className={cn(
-              'p-4 rounded-xl',
-              isCorrect ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'
+              'p-4 rounded-xl animate-fade-in-up',
+              isCorrect ? 'bg-emerald-50 border border-emerald-200' : 'bg-rose-50 border border-rose-200'
             )}
           >
             <p className="font-semibold mb-2 flex items-center gap-2">
               {isCorrect ? (
                 <>
-                  <CheckCircle className="h-5 w-5 text-correct" />
-                  <span className="text-correct">Perfect!</span>
+                  <CheckCircle className="h-5 w-5 text-emerald-600" />
+                  <span className="text-emerald-700">Perfect!</span>
                 </>
               ) : (
                 <>
-                  <XCircle className="h-5 w-5 text-incorrect" />
-                  <span className="text-incorrect">
+                  <XCircle className="h-5 w-5 text-rose-600" />
+                  <span className="text-rose-700">
                     The answer was: <strong>{currentPhrase.blank}</strong>
                   </span>
                 </>
               )}
             </p>
-            <p className="text-sm text-gray-600 mb-4">{currentPhrase.hint}</p>
+            <p className="text-sm text-warm-600 mb-4">{currentPhrase.hint}</p>
             <Button onClick={handleNext} size="lg">
               {isLastPhrase ? 'See Results' : 'Next Phrase'}
               <ArrowRight className="h-5 w-5" />

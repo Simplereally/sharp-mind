@@ -119,7 +119,7 @@ export function WordScrambleGame({
 
   if (isFinished) {
     return (
-      <div className="bg-white rounded-2xl shadow-lg border border-mind-200 p-8 text-center">
+      <div className="bg-white rounded-2xl shadow-warm-lg border border-amber-200/60 p-8 text-center animate-scale-in">
         <div className="mb-6">
           {percentage >= 90 ? (
             <div className="text-6xl mb-4">🏆</div>
@@ -128,15 +128,15 @@ export function WordScrambleGame({
           ) : (
             <div className="text-6xl mb-4">💪</div>
           )}
-          <h2 className="font-display text-3xl font-bold text-mind-900 mb-2">
+          <h2 className="font-display text-3xl font-bold text-gradient-amber mb-2">
             {percentage}%
           </h2>
-          <p className="text-xl text-mind-600">
+          <p className="text-xl text-warm-600">
             {score} out of {maxScore} points
           </p>
         </div>
-        <p className="text-lg text-mind-700 mb-6">{resultMessage}</p>
-        <div className="text-sm text-mind-500">
+        <p className="text-lg text-warm-700 mb-6">{resultMessage}</p>
+        <div className="text-sm text-warm-500">
           {answers.filter(Boolean).length} of {content.words.length} correct
         </div>
       </div>
@@ -156,26 +156,26 @@ export function WordScrambleGame({
       <div className="space-y-6">
         {/* Progress and category */}
         <div className="flex justify-between items-center">
-          <span className="text-sm text-mind-500">
+          <span className="text-sm text-warm-500">
             Word {currentIndex + 1} of {content.words.length}
           </span>
           <Badge variant="default">{currentWord.category}</Badge>
         </div>
 
         {/* Current guess display */}
-        <div className="bg-mind-50 rounded-xl p-4 min-h-16 flex items-center justify-center">
+        <div className="bg-amber-50/50 rounded-xl p-4 min-h-16 flex items-center justify-center border border-amber-200/50">
           <div className="flex gap-2">
             {selectedLetters.length > 0 ? (
               selectedLetters.map((letterIndex, i) => (
                 <span
                   key={`${currentWord.id}-guess-${letterIndex}-${i}`}
-                  className="w-12 h-12 flex items-center justify-center bg-white border-2 border-mind-300 rounded-lg text-2xl font-bold text-mind-900"
+                  className="w-12 h-12 flex items-center justify-center bg-white border-2 border-amber-300 rounded-lg text-2xl font-bold text-warm-900 shadow-warm-sm"
                 >
                   {scrambledLetters[letterIndex]}
                 </span>
               ))
             ) : (
-              <span className="text-mind-400 text-lg">Tap letters to unscramble</span>
+              <span className="text-warm-400 text-lg">Tap letters to unscramble</span>
             )}
           </div>
         </div>
@@ -193,8 +193,8 @@ export function WordScrambleGame({
                 className={cn(
                   'w-14 h-14 flex items-center justify-center rounded-xl text-2xl font-bold transition-all',
                   isSelected
-                    ? 'bg-mind-500 text-white scale-90'
-                    : 'bg-white border-2 border-mind-300 text-mind-900 hover:border-mind-500 hover:bg-mind-50',
+                    ? 'bg-amber-500 text-white scale-90 shadow-warm'
+                    : 'bg-white border-2 border-amber-200 text-warm-900 hover:border-amber-400 hover:bg-amber-50',
                   isSubmitted && 'opacity-50'
                 )}
               >
@@ -218,20 +218,20 @@ export function WordScrambleGame({
         ) : (
           <div
             className={cn(
-              'p-4 rounded-xl',
-              isCorrect ? 'bg-green-50 border border-green-200' : 'bg-red-50 border border-red-200'
+              'p-4 rounded-xl animate-fade-in-up',
+              isCorrect ? 'bg-emerald-50 border border-emerald-200' : 'bg-rose-50 border border-rose-200'
             )}
           >
             <p className="font-semibold mb-2 flex items-center gap-2">
               {isCorrect ? (
                 <>
-                  <CheckCircle className="h-5 w-5 text-correct" />
-                  <span className="text-correct">Correct!</span>
+                  <CheckCircle className="h-5 w-5 text-emerald-600" />
+                  <span className="text-emerald-700">Correct!</span>
                 </>
               ) : (
                 <>
-                  <XCircle className="h-5 w-5 text-incorrect" />
-                  <span className="text-incorrect">
+                  <XCircle className="h-5 w-5 text-rose-600" />
+                  <span className="text-rose-700">
                     The answer was: <strong>{currentWord.answer.toUpperCase()}</strong>
                   </span>
                 </>
@@ -251,13 +251,13 @@ export function WordScrambleGame({
               <button
                 type="button"
                 onClick={() => setShowHint(true)}
-                className="flex items-center gap-2 text-mind-500 hover:text-mind-700 transition-colors mx-auto"
+                className="flex items-center gap-2 text-warm-500 hover:text-amber-600 transition-colors mx-auto"
               >
                 <Lightbulb className="h-5 w-5" />
                 <span>Need a hint?</span>
               </button>
             ) : (
-              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center">
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 text-center animate-fade-in-up">
                 <p className="text-amber-800 flex items-center justify-center gap-2">
                   <Lightbulb className="h-5 w-5" />
                   <span>{currentWord.hint}</span>

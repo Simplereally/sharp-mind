@@ -19,13 +19,13 @@ export function AdSlot({ position, className }: AdSlotProps) {
   return (
     <div
       className={cn(
-        'bg-mind-100 rounded-xl flex items-center justify-center text-mind-400 border border-dashed border-mind-300',
+        'bg-amber-50/50 rounded-2xl flex items-center justify-center text-warm-400 border border-dashed border-amber-200',
         sizeClasses[position],
         className
       )}
       data-ad-position={position}
     >
-      <span className="text-sm">Advertisement</span>
+      <span className="text-sm font-medium">Advertisement</span>
     </div>
   );
 }
