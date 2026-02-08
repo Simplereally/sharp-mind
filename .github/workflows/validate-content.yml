@@ -1,0 +1,36 @@
+name: Validate Content
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Run weekly on Sundays at 2 AM UTC
+    - cron: '0 2 * * 0'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: sharp-mind-generator/package-lock.json
+
+      - name: Install dependencies
+        working-directory: sharp-mind-generator
+        run: npm ci
+
+      - name: Generate Prisma Client
+        working-directory: sharp-mind-generator
+        run: npx prisma generate
+
+      - name: Validate content
+        working-directory: sharp-mind-generator
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npx tsx scripts/validate-content.ts

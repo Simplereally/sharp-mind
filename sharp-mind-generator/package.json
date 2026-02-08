@@ -1,0 +1,28 @@
+{
+  "name": "sharp-mind-generator",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:daily": "tsx scripts/generate-daily.ts",
+    "generate:backfill": "tsx scripts/backfill-month.ts",
+    "generate:opencode": "tsx scripts/opencode-generate.ts",
+    "validate": "tsx scripts/validate-content.ts",
+    "publish:today": "tsx scripts/publish-today.ts",
+    "send:emails": "tsx scripts/send-daily-emails.ts",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.35.0",
+    "@prisma/client": "^6.0.0",
+    "zod": "^3.24.0",
+    "resend": "^4.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0",
+    "tsx": "^4.19.0",
+    "prisma": "^6.0.0"
+  }
+}

@@ -1,0 +1,5 @@
+packages:
+  - sharp-mind-app
+  - sharp-mind-generator
+
+onlyBuiltDependencies: '@prisma/client'

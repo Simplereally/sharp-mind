@@ -1,0 +1,203 @@
+generator client {
+  provider = "prisma-client-js"
+  previewFeatures = ["driverAdapters"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum GameType {
+  TRIVIA           // Multiple choice nostalgia questions
+  WORD_SCRAMBLE    // Unscramble decade-themed words
+  MEMORY_MATCH     // Match pairs (icons, song lyrics, etc.)
+  SEQUENCE         // Put events in chronological order
+  WORD_SEARCH      // Find words in grid (themed)
+  FILL_BLANK       // Complete the lyric/quote/slogan
+  SPOT_DIFFERENCE  // Visual puzzles (product packaging, etc.)
+}
+
+enum DecadeFocus {
+  FIFTIES
+  SIXTIES
+  SEVENTIES
+  EIGHTIES
+  NINETIES
+  MIXED           // Cross-decade challenges
+}
+
+enum DifficultyLevel {
+  EASY            // Obvious answers, generous time
+  MEDIUM          // Requires actual recall
+  HARD            // Deep cuts, fast timing
+}
+
+enum ChallengeStatus {
+  DRAFT
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+model DailyChallenge {
+  id              String            @id @default(uuid()) @db.Uuid
+  
+  // Scheduling
+  publishDate     DateTime          @db.Date @unique
+  publishTime     DateTime          @default(now()) // When it goes live
+  
+  // Identity
+  slug            String            @unique // "2026-01-15"
+  title           String            // "Wednesday's Mind Workout"
+  subtitle        String            // "Featuring 1970s TV & Music"
+  
+  // Featured game of the day (shown prominently)
+  featuredGameId  String            @db.Uuid
+  featuredGame    Game              @relation("FeaturedGame", fields: [featuredGameId], references: [id])
+  
+  // All games for this day
+  games           Game[]            @relation("DailyGames")
+  
+  // Engagement
+  shareText       String            // Pre-written share copy
+  shareImage      String?           // OG image URL
+  
+  // SEO
+  seo             Json              // { title, description, keywords[] }
+  
+  // Metadata
+  status          ChallengeStatus   @default(DRAFT)
+  cacheTag        String
+  createdAt       DateTime          @default(now())
+  
+  @@index([publishDate])
+  @@index([status])
+}
+
+model Game {
+  id              String            @id @default(uuid()) @db.Uuid
+  
+  // Classification
+  type            GameType
+  decade          DecadeFocus
+  difficulty      DifficultyLevel
+  
+  // Identity
+  title           String            // "70s TV Theme Songs"
+  description     String            // Brief intro
+  
+  // Time limits (seconds)
+  timeLimit       Int?              // null = no limit
+  
+  // Scoring
+  maxScore        Int               // Maximum possible points
+  passingScore    Int               // "Good" threshold
+  excellentScore  Int               // "Excellent" threshold
+  
+  // Game-specific content (JSON varies by type)
+  content         Json              // Structure depends on GameType
+  
+  // Results messaging
+  resultMessages  Json              // { excellent, good, needsWork }
+  
+  // Relations
+  dailyChallenges DailyChallenge[]  @relation("DailyGames")
+  featuredIn      DailyChallenge[]  @relation("FeaturedGame")
+  
+  // Metadata
+  createdAt       DateTime          @default(now())
+  
+  @@index([type])
+  @@index([decade])
+  @@index([difficulty])
+}
+
+// For users who create accounts (optional)
+model UserProfile {
+  id              String            @id @default(uuid()) @db.Uuid
+  email           String            @unique
+  displayName     String?
+  
+  // Preferences
+  preferredDecade DecadeFocus?
+  emailOptIn      Boolean           @default(true)
+  
+  // Stats
+  currentStreak   Int               @default(0)
+  longestStreak   Int               @default(0)
+  totalGamesPlayed Int              @default(0)
+  totalScore      Int               @default(0)
+  
+  // Achievements
+  achievements    Achievement[]
+  
+  createdAt       DateTime          @default(now())
+  lastActiveAt    DateTime          @default(now())
+  
+  // Game results
+  results         GameResult[]
+  
+  @@index([email])
+}
+
+model GameResult {
+  id              String            @id @default(uuid()) @db.Uuid
+  
+  // Can be null for anonymous plays
+  userId          String?           @db.Uuid
+  user            UserProfile?      @relation(fields: [userId], references: [id])
+  
+  // What was played
+  gameId          String            @db.Uuid
+  challengeDate   DateTime          @db.Date
+  
+  // Results
+  score           Int
+  maxScore        Int
+  percentage      Float
+  timeSpent       Int               // seconds
+  
+  // For leaderboards
+  isPersonalBest  Boolean           @default(false)
+  
+  playedAt        DateTime          @default(now())
+  
+  @@index([userId, challengeDate])
+  @@index([gameId, score])
+  @@index([challengeDate, percentage])
+}
+
+model Achievement {
+  id              String            @id @default(uuid()) @db.Uuid
+  userId          String            @db.Uuid
+  user            UserProfile       @relation(fields: [userId], references: [id])
+  
+  type            String            // "streak_7", "perfect_score", "decade_master_70s"
+  earnedAt        DateTime          @default(now())
+  
+  @@unique([userId, type])
+}
+
+model AdPlacement {
+  id              String            @id @default(uuid()) @db.Uuid
+  position        String            // "header", "between-games", "results", "sidebar"
+  html            String            @db.Text
+  priority        Int               @default(0)
+  isActive        Boolean           @default(true)
+  
+  @@index([position, isActive])
+}
+
+model GenerationLog {
+  id              String            @id @default(uuid()) @db.Uuid
+  challengeDate   DateTime          @db.Date
+  gameType        GameType
+  status          String
+  tokensUsed      Int
+  durationMs      Int
+  errorMessage    String?
+  createdAt       DateTime          @default(now())
+  
+  @@index([createdAt])
+}

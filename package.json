@@ -1,0 +1,28 @@
+{
+  "name": "sharp-mind",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "dev": "pnpm --filter sharp-mind-app dev",
+    "build": "pnpm --filter sharp-mind-app build",
+    "generate:daily": "pnpm --filter sharp-mind-generator generate:daily",
+    "generate:backfill": "pnpm --filter sharp-mind-generator generate:backfill",
+    "db:push": "pnpm --filter sharp-mind-generator db:push",
+    "db:generate": "pnpm -r db:generate"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^0.35.0",
+    "@biomejs/biome": "^2.3.14"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "prisma",
+      "esbuild",
+      "sharp",
+      "unrs-resolver"
+    ]
+  }
+}

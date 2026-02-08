@@ -1,0 +1,87 @@
+{
+  "$schema": "https://opencode.ai/schema/v1.json",
+  "name": "sharp-mind",
+  
+  "formatter": {
+    "biome": {
+      "command": ["pnpm", "biome", "check", "--write", "--unsafe", "$FILE"],
+      "extensions": [".js", ".jsx", ".ts", ".tsx", ".json", ".jsonc", ".css"]
+    }
+  },
+  
+  "lsp": {
+    "biome": {
+      "command": ["pnpm", "biome", "lsp-proxy"],
+      "extensions": [".js", ".jsx", ".ts", ".tsx", ".json", ".jsonc", ".css"]
+    }
+  },
+  "description": "Sharp Mind - Daily brain training platform with nostalgic trivia and puzzles for adults aged 45-70. Generates daily challenges with games spanning 1950s-1990s pop culture.",
+  "version": "1.0.0",
+  
+  "model": {
+    "default": "claude-sonnet-4-20250514",
+    "fast": "gpt-4o-mini",
+    "reasoning": "claude-sonnet-4-20250514"
+  },
+  
+  "context": {
+    "files": [
+      "OPENCODE.md",
+      "sharp-mind-app/prisma/schema.prisma",
+      "sharp-mind-generator/src/prompts/system-prompt.ts",
+      "sharp-mind-generator/src/validators/schemas.ts"
+    ],
+    "always_include": [
+      "OPENCODE.md"
+    ]
+  },
+  
+  "agent": {
+    "permissions": {
+      "file_write": true,
+      "file_read": true,
+      "shell_execute": true,
+      "network": true
+    },
+    "working_directory": ".",
+    "shell": "bash",
+    "environment": {
+      "NODE_ENV": "production"
+    }
+  },
+  
+  "commands": {
+    "directory": ".opencode/commands",
+    "prefix": "/"
+  },
+  
+  "database": {
+    "type": "postgresql",
+    "orm": "prisma",
+    "schema_path": "sharp-mind-app/prisma/schema.prisma"
+  },
+  
+  "project": {
+    "type": "monorepo",
+    "packages": [
+      {
+        "name": "sharp-mind-app",
+        "path": "sharp-mind-app",
+        "type": "nextjs"
+      },
+      {
+        "name": "sharp-mind-generator",
+        "path": "sharp-mind-generator",
+        "type": "nodejs"
+      }
+    ]
+  },
+  
+  "generation": {
+    "decades": ["FIFTIES", "SIXTIES", "SEVENTIES", "EIGHTIES", "NINETIES", "MIXED"],
+    "game_types": ["TRIVIA", "FILL_BLANK", "WORD_SCRAMBLE", "MEMORY_MATCH", "SEQUENCE", "WORD_SEARCH"],
+    "categories": ["music", "tv", "movies", "news", "products"],
+    "games_per_day": 5,
+    "delay_ms": 2000
+  }
+}
